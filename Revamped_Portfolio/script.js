@@ -536,13 +536,13 @@
           feedbackThanks.textContent = "Thanks for being honest — I'll take that to heart!";
           feedbackInput.disabled = true;
         } else {
-          feedbackThanks.textContent = "Something went wrong — try emailing me at sanghvikenvi@gmail.com";
+          feedbackThanks.textContent = "Something went wrong — try emailing me at kenvi5754@gmail.com";
           feedbackSubmit.disabled = false;
           feedbackSubmit.style.opacity = '1';
         }
         gsap.fromTo(feedbackThanks, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
       }).catch(function () {
-        feedbackThanks.textContent = "Network error — try emailing me at sanghvikenvi@gmail.com";
+        feedbackThanks.textContent = "Network error — try emailing me at kenvi5754@gmail.com";
         feedbackSubmit.disabled = false;
         feedbackSubmit.style.opacity = '1';
         gsap.fromTo(feedbackThanks, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
