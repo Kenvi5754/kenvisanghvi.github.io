@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Food Graphics — Kenvi Sanghvi</title>
-  <link href="assets/img/Logo.png" rel="icon">
+  <link href="assets/img/Logo.ico" rel="icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link href="Revamped_Portfolio/details.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" rel="stylesheet">
 </head>
 <body>
 
@@ -44,7 +45,7 @@
         <div class="detail-hero-frame">
           <span class="detail-hero-frame-label">Flavor preview</span>
           <div class="detail-hero-frame-window detail-hero-frame-window--preview" title="Food graphics — creative direction">
-            <img class="detail-hero-preview-img" src="assets/img/portfolio/foodgraphics/hero-preview.png" alt="" width="560" height="312" loading="eager" decoding="async" fetchpriority="high">
+            <img class="detail-hero-preview-img" src="assets/img/portfolio/foodgraphics/hero-preview.webp" alt="" width="560" height="312" loading="eager" decoding="async" fetchpriority="high">
           </div>
         </div>
         <div class="detail-hero-float detail-hero-float--a"></div>
@@ -52,57 +53,69 @@
       </div>
     </aside>
   </section>
-
-  <section class="gallery-wrap">
-    <div class="gallery-track">
-      <div class="gallery-panel" data-index="01"><img src="assets/img/portfolio/foodgraphics/1_Food.jpg" alt="Food Graphic 1"></div>
-      <div class="gallery-panel" data-index="02"><img src="assets/img/portfolio/foodgraphics/3_Food.png" alt="Food Graphic 2"></div>
-      <div class="gallery-panel" data-index="03"><img src="assets/img/portfolio/foodgraphics/4_Food.png" alt="Food Graphic 3"></div>
-      <div class="gallery-panel" data-index="04"><img src="assets/img/portfolio/foodgraphics/5_Food.png" alt="Food Graphic 4"></div>
-      <div class="gallery-panel" data-index="05"><img src="assets/img/portfolio/foodgraphics/6_Food.jpg" alt="Food Graphic 5"></div>
-      <div class="gallery-panel" data-index="06"><img src="assets/img/portfolio/foodgraphics/7_Food.jpg" alt="Food Graphic 6"></div>
-      <div class="gallery-panel" data-index="07"><img src="assets/img/portfolio/foodgraphics/8_Food.jpg" alt="Food Graphic 7"></div>
-      <div class="gallery-panel" data-index="08"><img src="assets/img/portfolio/foodgraphics/9_Food.jpg" alt="Food Graphic 8"></div>
-      <div class="gallery-panel" data-index="09"><img src="assets/img/portfolio/foodgraphics/10_Food.png" alt="Food Graphic 9"></div>
-      <div class="gallery-panel" data-index="10"><img src="assets/img/portfolio/foodgraphics/2_Food.jpg" alt="Food Graphic 10"></div>
-      <div class="gallery-panel" data-index="11"><img src="assets/img/portfolio/foodgraphics/11_Food.png" alt="Food Graphic 11"></div>
-      <div class="gallery-panel" data-index="12"><img src="assets/img/portfolio/foodgraphics/12_Food.jpg" alt="Food Graphic 12"></div>
-      <div class="gallery-panel" data-index="13"><img src="assets/img/portfolio/foodgraphics/13_Food.png" alt="Food Graphic 13"></div>
-      <div class="gallery-panel" data-index="14"><img src="assets/img/portfolio/foodgraphics/14_Food.png" alt="Food Graphic 14"></div>
-      <div class="gallery-panel" data-index="15"><img src="assets/img/portfolio/foodgraphics/15_Food.jpg" alt="Food Graphic 15"></div>
-      <div class="gallery-panel" data-index="16"><img src="assets/img/portfolio/foodgraphics/16_Food.png" alt="Food Graphic 16"></div>
-      <div class="gallery-panel" data-index="17"><img src="assets/img/portfolio/foodgraphics/17_Food.png" alt="Food Graphic 17"></div>
-      <div class="gallery-panel" data-index="18"><img src="assets/img/portfolio/foodgraphics/18_Food.jpg" alt="Food Graphic 18"></div>
-      <div class="gallery-panel" data-index="19"><img src="assets/img/portfolio/foodgraphics/19_Food.png" alt="Food Graphic 19"></div>
-      <div class="gallery-panel" data-index="20"><img src="assets/img/portfolio/foodgraphics/20_Food.png" alt="Food Graphic 20"></div>
-      <div class="gallery-panel" data-index="21"><img src="assets/img/portfolio/foodgraphics/21_Food.png" alt="Food Graphic 21"></div>
-      <div class="gallery-panel" data-index="22"><img src="assets/img/portfolio/foodgraphics/22_Food.jpg" alt="Food Graphic 22"></div>
-      <div class="gallery-panel" data-index="23"><img src="assets/img/portfolio/foodgraphics/23_Food.jpg" alt="Food Graphic 23"></div>
-      <div class="gallery-panel" data-index="24"><img src="assets/img/portfolio/foodgraphics/24_Food.png" alt="Food Graphic 24"></div>
-      <div class="gallery-panel" data-index="25"><img src="assets/img/portfolio/foodgraphics/25_Food.png" alt="Food Graphic 25"></div>
-      <div class="gallery-panel" data-index="26"><img src="assets/img/portfolio/foodgraphics/26_Food.png" alt="Food Graphic 26"></div>
-      <div class="gallery-panel" data-index="27"><img src="assets/img/portfolio/foodgraphics/27_Food.png" alt="Food Graphic 27"></div>
-      <div class="gallery-panel" data-index="28"><img src="assets/img/portfolio/foodgraphics/28_Food.jpg" alt="Food Graphic 28"></div>
-      <div class="gallery-panel" data-index="29"><img src="assets/img/portfolio/foodgraphics/29_Food.jpg" alt="Food Graphic 29"></div>
-      <div class="gallery-end">
+  <section class="gallery" aria-label="Gallery">
+    <div class="gallery-grid">
+      <figure class="g-item" style="--ar:1.0000;--c:#db6248"><button class="g-open" type="button" aria-label="View Food Graphic 1 larger"><img src="assets/img/portfolio/foodgraphics/1_Food.webp" alt="Food Graphic 1" width="1080" height="1080" decoding="async"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#efa720"><button class="g-open" type="button" aria-label="View Food Graphic 2 larger"><img src="assets/img/portfolio/foodgraphics/3_Food.webp" alt="Food Graphic 2" width="1080" height="1080" decoding="async"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#51442d"><button class="g-open" type="button" aria-label="View Food Graphic 3 larger"><img src="assets/img/portfolio/foodgraphics/4_Food.webp" alt="Food Graphic 3" width="1080" height="1080" decoding="async"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#462b1c"><button class="g-open" type="button" aria-label="View Food Graphic 4 larger"><img src="assets/img/portfolio/foodgraphics/5_Food.webp" alt="Food Graphic 4" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#ac816b"><button class="g-open" type="button" aria-label="View Food Graphic 5 larger"><img src="assets/img/portfolio/foodgraphics/6_Food.webp" alt="Food Graphic 5" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#685041"><button class="g-open" type="button" aria-label="View Food Graphic 6 larger"><img src="assets/img/portfolio/foodgraphics/7_Food.webp" alt="Food Graphic 6" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:0.9952;--c:#cb9e8e"><button class="g-open" type="button" aria-label="View Food Graphic 7 larger"><img src="assets/img/portfolio/foodgraphics/8_Food.jpg" alt="Food Graphic 7" width="833" height="837" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#6c6b79"><button class="g-open" type="button" aria-label="View Food Graphic 8 larger"><img src="assets/img/portfolio/foodgraphics/9_Food.webp" alt="Food Graphic 8" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#c76d28"><button class="g-open" type="button" aria-label="View Food Graphic 9 larger"><img src="assets/img/portfolio/foodgraphics/10_Food.webp" alt="Food Graphic 9" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:0.9903;--c:#962b1c"><button class="g-open" type="button" aria-label="View Food Graphic 10 larger"><img src="assets/img/portfolio/foodgraphics/2_Food.jpg" alt="Food Graphic 10" width="718" height="725" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#544b40"><button class="g-open" type="button" aria-label="View Food Graphic 11 larger"><img src="assets/img/portfolio/foodgraphics/11_Food.webp" alt="Food Graphic 11" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#b4473b"><button class="g-open" type="button" aria-label="View Food Graphic 12 larger"><img src="assets/img/portfolio/foodgraphics/12_Food.webp" alt="Food Graphic 12" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#4a7a27"><button class="g-open" type="button" aria-label="View Food Graphic 13 larger"><img src="assets/img/portfolio/foodgraphics/13_Food.webp" alt="Food Graphic 13" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#693c2c"><button class="g-open" type="button" aria-label="View Food Graphic 14 larger"><img src="assets/img/portfolio/foodgraphics/14_Food.webp" alt="Food Graphic 14" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#e7c0b6"><button class="g-open" type="button" aria-label="View Food Graphic 15 larger"><img src="assets/img/portfolio/foodgraphics/15_Food.webp" alt="Food Graphic 15" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#493564"><button class="g-open" type="button" aria-label="View Food Graphic 16 larger"><img src="assets/img/portfolio/foodgraphics/16_Food.webp" alt="Food Graphic 16" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#6c5a3c"><button class="g-open" type="button" aria-label="View Food Graphic 17 larger"><img src="assets/img/portfolio/foodgraphics/17_Food.webp" alt="Food Graphic 17" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#37302b"><button class="g-open" type="button" aria-label="View Food Graphic 18 larger"><img src="assets/img/portfolio/foodgraphics/18_Food.webp" alt="Food Graphic 18" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#a83b3b"><button class="g-open" type="button" aria-label="View Food Graphic 19 larger"><img src="assets/img/portfolio/foodgraphics/19_Food.webp" alt="Food Graphic 19" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#514540"><button class="g-open" type="button" aria-label="View Food Graphic 20 larger"><img src="assets/img/portfolio/foodgraphics/20_Food.webp" alt="Food Graphic 20" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#cda364"><button class="g-open" type="button" aria-label="View Food Graphic 21 larger"><img src="assets/img/portfolio/foodgraphics/21_Food.webp" alt="Food Graphic 21" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#c6aa9d"><button class="g-open" type="button" aria-label="View Food Graphic 22 larger"><img src="assets/img/portfolio/foodgraphics/22_Food.webp" alt="Food Graphic 22" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#ab725b"><button class="g-open" type="button" aria-label="View Food Graphic 23 larger"><img src="assets/img/portfolio/foodgraphics/23_Food.webp" alt="Food Graphic 23" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#77a561"><button class="g-open" type="button" aria-label="View Food Graphic 24 larger"><img src="assets/img/portfolio/foodgraphics/24_Food.webp" alt="Food Graphic 24" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#e1a233"><button class="g-open" type="button" aria-label="View Food Graphic 25 larger"><img src="assets/img/portfolio/foodgraphics/25_Food.webp" alt="Food Graphic 25" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#bca890"><button class="g-open" type="button" aria-label="View Food Graphic 26 larger"><img src="assets/img/portfolio/foodgraphics/26_Food.webp" alt="Food Graphic 26" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.0000;--c:#b5a08e"><button class="g-open" type="button" aria-label="View Food Graphic 27 larger"><img src="assets/img/portfolio/foodgraphics/27_Food.webp" alt="Food Graphic 27" width="1080" height="1080" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.7778;--c:#b67566"><button class="g-open" type="button" aria-label="View Food Graphic 28 larger"><img src="assets/img/portfolio/foodgraphics/28_Food.webp" alt="Food Graphic 28" width="2000" height="1125" decoding="async" loading="lazy"></button></figure>
+      <figure class="g-item" style="--ar:1.7778;--c:#b58664"><button class="g-open" type="button" aria-label="View Food Graphic 29 larger"><img src="assets/img/portfolio/foodgraphics/29_Food.webp" alt="Food Graphic 29" width="2000" height="1125" decoding="async" loading="lazy"></button></figure>
+    </div>
+    <div class="gallery-end">
         <p class="gallery-end-title">That's all for this one.</p>
         <a href="index.html#work" class="gallery-end-link">
           Back to all work
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
         </a>
       </div>
-    </div>
   </section>
 
+
+  <dialog class="viewer" aria-label="Image viewer" data-lenis-prevent>
+    <div class="viewer-bg"></div>
+    <div class="viewer-stage"></div>
+    <p class="viewer-count" aria-live="polite"></p>
+    <button class="viewer-btn viewer-close" type="button" aria-label="Close viewer (Esc)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <button class="viewer-btn viewer-prev" type="button" aria-label="Previous (Left arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    </button>
+    <button class="viewer-btn viewer-next" type="button" aria-label="Next (Right arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </dialog>
   <div class="gallery-progress"><div class="gallery-progress-bar"></div></div>
   <div class="img-counter">1 / 29</div>
   <button class="scroll-top" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
   <script src="Revamped_Portfolio/details.js"></script>
 </body>
 </html>

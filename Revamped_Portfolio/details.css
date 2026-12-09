@@ -1,6 +1,6 @@
 /* ============================================
-   Portfolio Details — Horizontal scroll gallery
-   GSAP ScrollTrigger pin + scrub
+   Portfolio Details — vertical gallery + viewer
+   Natural scrolling, play-once reveals (see details.js)
    ============================================ */
 :root {
   --bg:       #faf7f2;
@@ -23,6 +23,7 @@
   --font-body:    'Inter', system-ui, sans-serif;
   --font-mono:    'Space Mono', monospace;
   --ease-out-expo: cubic-bezier(0.19,1,0.22,1);
+  --ease-reveal: cubic-bezier(0.22,1,0.36,1);
   --header-h: 64px;
 }
 
@@ -70,7 +71,7 @@ a { color: inherit; text-decoration: none; }
 /* ── Hero / intro ── */
 .detail-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -309,109 +310,137 @@ a { color: inherit; text-decoration: none; }
   55% { transform: translateY(8px); }
 }
 
-/* ── Horizontal gallery wrapper ── */
-.gallery-wrap {
-  position: relative;
-  overflow: hidden;
+/* ── Hero entrance (was GSAP; now CSS, runs once) ── */
+.js .detail-hero-content > * { animation: heroRise 0.8s var(--ease-reveal) both; }
+.js .detail-hero-content > *:nth-child(1) { animation-delay: 0.15s; }
+.js .detail-hero-content > *:nth-child(2) { animation-delay: 0.27s; }
+.js .detail-hero-content > *:nth-child(3) { animation-delay: 0.39s; }
+.js .detail-hero-content > *:nth-child(4) { animation-delay: 0.51s; }
+.js .detail-hero-content > *:nth-child(5) { animation-delay: 0.63s; }
+.js .detail-hero-content > *:nth-child(n+6) { animation-delay: 0.75s; }
+@media (min-width: 980px) {
+  .js .detail-hero-visual { animation: heroVisualIn 1s var(--ease-reveal) 0.4s both; }
 }
-.gallery-track {
+@keyframes heroRise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes heroVisualIn { from { opacity: 0; transform: translateX(32px); } }
+
+/* ============================================
+   Gallery — vertical "justified rows"
+   Every row fills the width; each creative keeps its own shape (no cropping).
+   Width grows in proportion to aspect ratio, so all tiles in a row share one height.
+   ============================================ */
+.gallery {
+  --row-h: clamp(220px, 46svh, 520px);
+  --gap: clamp(12px, 1.5vw, 22px);
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1.5rem) clamp(1rem, 4vw, 3rem) 0;
+}
+.gallery-grid {
   display: flex;
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  height: 100vh;
-  padding: 0 5vw;
-  will-change: transform;
+  flex-wrap: wrap;
+  gap: var(--gap);
 }
-
-/* ── Individual gallery panels ── */
-.gallery-panel {
-  flex: 0 0 auto;
-  height: 78vh;
-  border-radius: var(--radius-xl);
+.gallery-grid::after {            /* stops the last row from stretching */
+  content: "";
+  flex-grow: 999999;
+}
+.g-item {
+  position: relative;
+  flex-grow: calc(var(--ar) * 100);
+  flex-basis: calc(var(--ar) * var(--row-h));
+  aspect-ratio: var(--ar);
+  min-width: 0;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--bg-card);
-  box-shadow: var(--shadow-md);
-  position: relative;
-  will-change: transform, opacity;
-  transition: box-shadow 0.4s var(--ease-out-expo);
+  background: var(--c, var(--bg-tint));
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.5s var(--ease-reveal);
 }
-.gallery-panel:hover {
-  box-shadow: var(--shadow-lg);
-}
-.gallery-panel img,
-.gallery-panel video {
-  height: 100%;
-  width: auto;
+.g-open {
+  all: unset;
   display: block;
-  object-fit: contain;
-  transition: transform 0.6s var(--ease-out-expo);
-  background: #0d0d14;
-}
-.gallery-panel:hover img,
-.gallery-panel:hover video {
-  transform: scale(1.03);
-}
-
-.gallery-panel--pdf {
-  width: min(52vw, 640px);
-  min-width: min(85vw, 320px);
-}
-.gallery-panel--pdf iframe {
   width: 100%;
   height: 100%;
-  border: 0;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-item:has(.g-open:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.g-item img,
+.g-item video {
   display: block;
-  background: #fff;
-}
-
-.gallery-panel--video video {
-  max-width: min(42vw, 420px);
-}
-
-.gallery-panel--has-cover {
-  position: relative;
-}
-.gallery-video-cover {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  z-index: 2;
-  transition: opacity 0.6s ease;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-reveal), opacity 0.6s ease;
+}
+/* fade each creative in over its colour placeholder once it has decoded */
+.js .g-item img,
+.js .g-item video { opacity: 0; }
+.js .g-item.is-loaded img,
+.js .g-item.is-loaded video { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .g-item:hover { box-shadow: var(--shadow-lg); }
+  .g-item:hover img,
+  .g-item:hover video { transform: scale(1.03); }
+}
+.g-badge {
+  position: absolute; top: 0.7rem; left: 0.7rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(16, 14, 22, 0.55);
+  color: #fff;
+  font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  backdrop-filter: blur(6px);
   pointer-events: none;
-  background: var(--bg-card);
 }
-.gallery-video-cover.is-hidden {
+
+/* Reveal: plays once as each tile arrives (opacity + a short rise; no scale/rotation) */
+.js .g-item {
   opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.8s var(--ease-reveal) var(--d, 0ms),
+              transform 0.8s var(--ease-reveal) var(--d, 0ms),
+              box-shadow 0.5s var(--ease-reveal);
 }
+.js .g-item.is-in { opacity: 1; transform: none; }
 
-/* Panel number badge */
-.gallery-panel::after {
-  content: attr(data-index);
-  position: absolute;
-  bottom: 1rem; right: 1.2rem;
-  font-family: var(--font-mono); font-size: 0.7rem;
-  color: rgba(26,26,46,0.25);
-  letter-spacing: 0.05em;
-  pointer-events: none;
+/* ── End card ── */
+.gallery-end {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: clamp(4rem, 10vw, 7rem) 1.5rem clamp(5rem, 12vw, 8rem);
 }
+.gallery-end-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.gallery-end-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; font-size: 0.95rem;
+  color: var(--accent); transition: gap 0.25s;
+}
+.gallery-end-link:hover { gap: 0.8rem; }
 
-/* ── Progress bar (bottom of viewport during scroll) ── */
+/* ── Progress line (top edge, follows the gallery) ── */
 .gallery-progress {
-  position: fixed; bottom: 0; left: 0;
+  position: fixed; top: 0; left: 0;
   width: 100%; height: 3px;
-  background: var(--border);
-  z-index: 90;
+  z-index: 101;
+  pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
 }
 .gallery-progress.is-active { opacity: 1; }
 .gallery-progress-bar {
-  height: 100%; width: 0%;
+  height: 100%; width: 100%;
   background: var(--accent-gradient);
-  border-radius: 0 2px 2px 0;
-  will-change: width;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
 }
 
 /* ── Counter pill ── */
@@ -420,11 +449,31 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: 999px; padding: 0.45rem 1.1rem;
   font-family: var(--font-mono); font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-mid); box-shadow: var(--shadow-md);
   z-index: 91; opacity: 0;
   transition: opacity 0.3s;
+  pointer-events: none;
 }
 .img-counter.is-active { opacity: 1; }
+
+/* ── Pause / play reels (WCAG 2.2.2) ── */
+.reels-toggle {
+  position: fixed; bottom: 1.5rem; right: calc(2rem + 7.5rem);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 999px; padding: 0.45rem 0.95rem;
+  font: 600 0.78rem var(--font-body); color: var(--text);
+  box-shadow: var(--shadow-md);
+  z-index: 91; cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, color 0.2s;
+}
+.reels-toggle.is-active { opacity: 1; pointer-events: auto; }
+.reels-toggle:hover { color: var(--accent); }
+.reels-toggle .icon-play { display: none; }
+.reels-toggle.is-paused .icon-play { display: block; }
+.reels-toggle.is-paused .icon-pause { display: none; }
 
 /* ── Scroll-to-top ── */
 .scroll-top {
@@ -436,44 +485,91 @@ a { color: inherit; text-decoration: none; }
   opacity: 0; transform: translateY(10px);
   transition: opacity 0.3s, transform 0.3s;
   z-index: 91; cursor: pointer; border: none;
+  pointer-events: none;
 }
-.scroll-top.is-visible { opacity: 1; transform: translateY(0); }
+.scroll-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 
-/* ── End card ── */
-.gallery-end {
-  flex: 0 0 auto;
-  height: 78vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 3rem;
-  min-width: 340px;
-  text-align: center;
+/* ============================================
+   Viewer — full-screen, opens from the tile
+   ============================================ */
+html.viewer-open { overflow: hidden; }
+.viewer {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-.gallery-end-title {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: 1.6rem; margin-bottom: 1rem;
-  letter-spacing: -0.02em;
+.viewer::backdrop { background: transparent; }
+.viewer-bg {
+  position: absolute; inset: 0;
+  background: rgba(13, 11, 18, 0.975);
+  opacity: 0;
 }
-.gallery-end-link {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  font-weight: 600; font-size: 0.9rem;
-  color: var(--accent); transition: gap 0.25s;
+.viewer-stage {
+  position: absolute;
+  inset: 72px 88px 72px;
+  touch-action: pinch-zoom;
 }
-.gallery-end-link:hover { gap: 0.8rem; }
+.viewer-media {
+  position: fixed;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #0d0d14;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+img.viewer-media { cursor: grab; }
+.viewer-count {
+  position: absolute; top: 22px; left: 26px;
+  font-family: var(--font-mono); font-size: 0.8rem;
+  letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.75);
+}
+.viewer-btn {
+  position: absolute;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff; cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.2s;
+}
+.viewer-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.viewer-btn:active { transform: scale(0.94); }
+.viewer-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.viewer-close { top: 14px; right: 16px; }
+.viewer-prev { left: 20px; top: 50%; margin-top: -24px; }
+.viewer-next { right: 20px; top: 50%; margin-top: -24px; }
+.viewer-count, .viewer-btn { opacity: 0; transition: opacity 0.3s ease, background 0.2s, transform 0.2s; }
+.viewer.is-open .viewer-count, .viewer.is-open .viewer-btn { opacity: 1; }
 
 /* ── Responsive ── */
-@media (max-width: 768px) {
-  .gallery-panel { height: 55vh; }
-  .gallery-end { height: 55vh; min-width: 260px; }
-  .detail-hero { padding-top: calc(var(--header-h) + 2rem); min-height: 85vh; }
-  .img-counter { bottom: 1rem; right: 1rem; }
-  .scroll-top { bottom: 1rem; left: 1rem; }
-  .gallery-track { gap: 1rem; padding: 0 4vw; }
+@media (max-width: 900px) {
+  .gallery { --row-h: clamp(180px, 30svh, 340px); }
 }
-
-@media (max-width: 480px) {
-  .gallery-panel { height: 45vh; }
-  .gallery-end { height: 45vh; }
+@media (max-width: 560px) {
+  .g-item { flex-basis: 100%; }            /* one creative per row on phones */
+  .js .g-item { transform: translate3d(0, 16px, 0); transition-duration: 0.6s; }
+  .js .g-item.is-in { transform: none; }
+  .viewer-stage { inset: 64px 10px 92px; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 22px; margin-top: 0; }
+  .viewer-prev { left: calc(50% - 64px); }
+  .viewer-next { right: calc(50% - 64px); }
+}
+@media (max-width: 768px) {
+  .detail-hero { padding-top: calc(var(--header-h) + 2rem); min-height: 85svh; }
+  .img-counter { bottom: 1rem; right: 1rem; }
+  .reels-toggle { bottom: 1rem; right: calc(1rem + 7rem); }
+  .scroll-top { bottom: 1rem; left: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -493,4 +589,6 @@ a { color: inherit; text-decoration: none; }
   }
   .detail-hero-mesh { transform: rotate(-2.5deg); }
   .detail-hero-frame { transform: rotate(3deg); }
+  .js .g-item { transform: none; }
+  .js .detail-hero-content > *, .js .detail-hero-visual { animation: none !important; }
 }
